@@ -10,6 +10,8 @@
     queries for memory maintenance from user-defined views, separating what agents
     retain from how their memories are maintained and the computation is optimized.
   links:
+    - label: Paper
+      url: https://www.alphaxiv.org/abs/2612.declarative-agent-memory-maintenance
     - label: Code
       url: https://github.com/SleepyLGod/agent-memory
 
