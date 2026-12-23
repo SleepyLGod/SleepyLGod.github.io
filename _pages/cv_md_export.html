@@ -203,12 +203,12 @@ sitemap: false
     <h2 id='selected-research-projects'>
         <p class="style2">SELECTED RESEARCH PROJECTS</p>
     </h2>
-    <p class="style1"><strong>Declarative Long-Horizon Agent Memory Maintenance</strong><span class="cv-date"><a href="https://github.com/SleepyLGod/agent-memory">Code</a></span></p>
+    <p class="style1"><strong>Declarative Long-Horizon Agent Memory Maintenance</strong><span class="cv-date"><a href="https://www.alphaxiv.org/abs/2612.declarative-agent-memory-maintenance">Paper</a> · <a href="https://github.com/SleepyLGod/agent-memory">Code</a></span></p>
     <p class="style1">Under review at VLDB 2027</p>
-    <p class="style1 cv-project-description"><span aria-hidden="true">⋄</span>Modeled agent memory as materialized semantic views over interaction histories and developed a framework that automatically derived incremental maintenance queries from those view definitions.</p>
+    <p class="style1 cv-project-description"><span aria-hidden="true">⋄</span>Built and evaluated a declarative framework that derives incremental maintenance queries from semantic view definitions for various types of agent memory.</p>
     <p class="style1"><strong>SDServe: Pipelining Dependent LLM Requests under Agentic Workloads</strong><span class="cv-date"><a href="https://github.com/cuhk-systems/vllm-sd">Code</a></span></p>
     <p class="style1">Research prototype</p>
-    <p class="style1 cv-project-description"><span aria-hidden="true">⋄</span>Built an AutoGen adapter to stream intermediate outputs between dependent LLM calls and extended vLLM to prefill the downstream prompt before the upstream call finishes.</p>
+    <p class="style1 cv-project-description"><span aria-hidden="true">⋄</span>Extended AutoGen's workflow orchestration and vLLM's inference engine to pipeline dependent LLM calls by overlapping upstream decoding with downstream prefill.</p>
     <p class="style1"><strong>PrediServe: Preemptive LLM Scheduling with Length Prediction</strong><span class="cv-date"><a href="https://github.com/SleepyLGod/eos-predictor">Predictor code</a></span></p>
     <p class="style1 cv-project-description"><span aria-hidden="true">⋄</span>Implemented preemptive LLM scheduling in vLLM using remaining-length predictions informed by model hidden states and decoding parameters.</p>
     <h2 id='experience'>
@@ -224,7 +224,7 @@ sitemap: false
             <p class="style1">Contributed session-state management to AIBrix, <a href="https://github.com/vllm-project/aibrix/pull/1353">merged upstream</a> to support session-aware serving.</p>
         </li>
         <li>
-            <p class="style1">Prototyped a pull-based scheduler in the AIBrix gateway that ranks pending requests by session service and wait time and dispatches them as replicas gain capacity.</p>
+            <p class="style1">Prototyped a pull-based scheduler for agentic workloads in the AIBrix gateway, combining session-level prioritization with capacity-aware request dispatch.</p>
         </li>
     </ul>
     <p class="style1"><strong>Research Assistant</strong><span class="cv-date"><em>May 2023 - Aug 2023</em></span></p>
@@ -374,7 +374,7 @@ sitemap: false
         <p class="style2">SKILLS &amp; LANGUAGES</p>
     </h2>
     <p class="style1"><strong>⋄</strong> <strong>Programming:</strong> Python, C++, C, Go, Java, JavaScript, Solidity, SQL, x86 Assembly</p>
-    <p class="style1"><strong>⋄</strong> <strong>AI-Related:</strong> vLLM, SGLang, AIBrix, AutoGen, LangGraph</p>
+    <p class="style1"><strong>⋄</strong> <strong>Agent &amp; LLM Systems:</strong> vLLM, SGLang, AIBrix, AutoGen, LangGraph</p>
     <p class="style1"><strong>⋄</strong> <strong>Data Processing:</strong> PostgreSQL, DuckDB, TiDB, Apache Flink</p>
     <p class="style1"><strong>⋄</strong> <strong>Languages:</strong> Mandarin Chinese (native), English (fluent)</p>
     </main>
