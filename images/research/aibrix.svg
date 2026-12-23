@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1010" viewBox="0 0 2100 1010" role="img" aria-labelledby="title desc">
+<title id="title">Session-aware scheduling in AIBrix</title><desc id="desc">Illustrative only. B2 is the second request in session B. Time columns summarize prior session history. With 8 s of waiting and 3 s of critical-path service, B receives a priority boost ahead of C, whose service time is 2 s. At the depicted dispatch opportunity the estimated release budget is one request. B2 takes the last illustrated slot on pod 2; A3 and C4 remain queued. Slots are schematic, not reservations. Envoy forwards the request to the chosen vLLM engine, not the runtime sidecar. The dashed path represents estimated load feedback, not a worker pulling a request.</desc>
+<g font-family="Palatino, Palatino Linotype, Book Antiqua, Georgia, serif" fill="#1D2735">
+<rect x="0" y="0" width="2100" height="1010" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<g id="incoming-llm-calls">
+<text x="209" y="188" font-size="39" fill="#17191D" text-anchor="middle" font-weight="700">Agent sessions</text>
+<path d="M15 221 L401 221" fill="none" stroke="#17191D" stroke-width="3" stroke-linejoin="round"/>
+<text x="130" y="269" font-size="29" fill="#536374" text-anchor="middle" font-weight="700">Prior LLM calls</text>
+<text x="340" y="269" font-size="28" fill="#17191D" text-anchor="middle" font-weight="700">New call</text>
+<text x="22" y="336" font-size="33" fill="#315F91" text-anchor="start" font-weight="700">Session A</text>
+<rect x="98" y="360" width="64" height="52" rx="0" fill="#F6F7F9" stroke="#939AA4" stroke-width="1.7"/>
+<text x="130" y="396" font-size="29" fill="#536374" text-anchor="middle" font-weight="400">A1</text>
+<path d="M162 386 L180 386" fill="none" stroke="#536374" stroke-width="2" stroke-linejoin="round"/>
+<rect x="180" y="360" width="64" height="52" rx="0" fill="#F6F7F9" stroke="#939AA4" stroke-width="1.7"/>
+<text x="212" y="396" font-size="29" fill="#536374" text-anchor="middle" font-weight="400">A2</text>
+<path d="M247 386 L295 386" fill="none" stroke="#17191D" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M0 0 L-11 -5.279999999999999 L-11 5.279999999999999 Z" fill="#17191D" transform="translate(295 386) rotate(0)"/>
+<rect x="299" y="358" width="82" height="56" rx="0" fill="#E4EEF7" stroke="#315F91" stroke-width="2.3"/>
+<text x="340" y="396" font-size="28" fill="#315F91" text-anchor="middle" font-weight="700">A3</text>
+<path d="M15 446 L401 446" fill="none" stroke="#B9C0CA" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="22" y="503" font-size="33" fill="#007762" text-anchor="start" font-weight="700">Session B</text>
+<rect x="180" y="527" width="64" height="52" rx="0" fill="#F6F7F9" stroke="#939AA4" stroke-width="1.7"/>
+<text x="212" y="563" font-size="29" fill="#536374" text-anchor="middle" font-weight="400">B1</text>
+<path d="M247 553 L295 553" fill="none" stroke="#17191D" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M0 0 L-11 -5.279999999999999 L-11 5.279999999999999 Z" fill="#17191D" transform="translate(295 553) rotate(0)"/>
+<rect x="299" y="525" width="82" height="56" rx="0" fill="#E0F4ED" stroke="#007762" stroke-width="2.3"/>
+<text x="340" y="563" font-size="28" fill="#007762" text-anchor="middle" font-weight="700">B2</text>
+<path d="M15 613 L401 613" fill="none" stroke="#B9C0CA" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="22" y="670" font-size="33" fill="#915612" text-anchor="start" font-weight="700">Session C</text>
+<rect x="16" y="694" width="64" height="52" rx="0" fill="#F6F7F9" stroke="#939AA4" stroke-width="1.7"/>
+<text x="48" y="730" font-size="29" fill="#536374" text-anchor="middle" font-weight="400">C1</text>
+<path d="M80 720 L98 720" fill="none" stroke="#536374" stroke-width="2" stroke-linejoin="round"/>
+<rect x="98" y="694" width="64" height="52" rx="0" fill="#F6F7F9" stroke="#939AA4" stroke-width="1.7"/>
+<text x="130" y="730" font-size="29" fill="#536374" text-anchor="middle" font-weight="400">C2</text>
+<path d="M162 720 L180 720" fill="none" stroke="#536374" stroke-width="2" stroke-linejoin="round"/>
+<rect x="180" y="694" width="64" height="52" rx="0" fill="#F6F7F9" stroke="#939AA4" stroke-width="1.7"/>
+<text x="212" y="730" font-size="29" fill="#536374" text-anchor="middle" font-weight="400">C3</text>
+<path d="M247 720 L295 720" fill="none" stroke="#17191D" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M0 0 L-11 -5.279999999999999 L-11 5.279999999999999 Z" fill="#17191D" transform="translate(295 720) rotate(0)"/>
+<rect x="299" y="692" width="82" height="56" rx="0" fill="#FBEDD8" stroke="#915612" stroke-width="2.3"/>
+<text x="340" y="730" font-size="28" fill="#915612" text-anchor="middle" font-weight="700">C4</text>
+<path d="M381 386 H411 V860 H517 M381 553 H411 M381 720 H411" fill="none" stroke="#17191D" stroke-width="3.4" stroke-linejoin="round"/>
+<circle cx="411" cy="553" r="4.6" fill="#17191D"/>
+<circle cx="411" cy="720" r="4.6" fill="#17191D"/>
+<path d="M0 0 L-16 -7.68 L-16 7.68 Z" fill="#17191D" transform="translate(517 860) rotate(0)"/>
+<text x="398" y="871" font-size="31" fill="#17191D" text-anchor="end" font-weight="700">Incoming requests</text>
+</g>
+<g id="cluster">
+<rect x="453" y="60" width="1620" height="928" fill="none" stroke="#34383D" stroke-width="2.8" stroke-dasharray="13 8"/>
+<rect x="482" y="25" width="433" height="71" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<g transform="translate(527 58)">
+<path d="M0 -32 L25 -20 L31 7 L14 29 L-14 29 L-31 7 L-25 -20 Z" fill="#366CC1" stroke="#366CC1" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="0" cy="0" r="17.3" stroke="#fff" stroke-width="3.7" fill="none"/>
+<path d="M0 -23.4 V-5" stroke="white" stroke-width="3.4" stroke-linecap="round" transform="rotate(0)"/>
+<path d="M0 -23.4 V-5" stroke="white" stroke-width="3.4" stroke-linecap="round" transform="rotate(51.42857142857143)"/>
+<path d="M0 -23.4 V-5" stroke="white" stroke-width="3.4" stroke-linecap="round" transform="rotate(102.85714285714286)"/>
+<path d="M0 -23.4 V-5" stroke="white" stroke-width="3.4" stroke-linecap="round" transform="rotate(154.28571428571428)"/>
+<path d="M0 -23.4 V-5" stroke="white" stroke-width="3.4" stroke-linecap="round" transform="rotate(205.71428571428572)"/>
+<path d="M0 -23.4 V-5" stroke="white" stroke-width="3.4" stroke-linecap="round" transform="rotate(257.14285714285717)"/>
+<path d="M0 -23.4 V-5" stroke="white" stroke-width="3.4" stroke-linecap="round" transform="rotate(308.57142857142856)"/>
+<circle cx="0" cy="0" r="6" stroke="white" stroke-width="3.4" fill="none"/></g>
+<text x="574" y="72" font-size="37" fill="#17191D" text-anchor="start" font-weight="700">Kubernetes cluster</text>
+</g>
+<g id="gateway-plugin">
+<rect x="491" y="135" width="1113" height="506" rx="0" fill="#FFFFFF" stroke="#17191D" stroke-width="3"/>
+<rect x="524" y="108" width="477" height="51" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<g transform="translate(555 134)">
+<path d="M0 -21 L19 -11 V11 L0 22 L-19 11 V-11Z" fill="white" stroke="#17191D" stroke-linejoin="round" stroke-width="2.6"/>
+<path d="M0 0 L-18 -10 V10 L0 20Z" fill="#17191D" opacity=".13"/>
+<path d="M0 0 L18 -10 V10 L0 20Z" fill="#17191D" opacity=".29"/>
+<path d="M-19 -11 L0 0 L19 -11 M0 0 V21" fill="none" stroke="#17191D" stroke-width="2.3" stroke-linejoin="round"/>
+</g>
+<text x="596" y="148" font-size="36" fill="#17191D" text-anchor="start" font-weight="700">AIBrix Gateway Plugin</text>
+</g>
+<g id="session-state">
+<rect x="519" y="266" width="384" height="340" rx="0" fill="#FFFFFF" stroke="#17191D" stroke-width="2.3"/>
+<rect x="520" y="267" width="382" height="70" rx="0" fill="#F4EFF8" stroke="none" stroke-width="2"/>
+<text x="711" y="314" font-size="35" fill="#562C70" text-anchor="middle" font-weight="700">Session state</text>
+<path d="M520 338 L902 338" fill="none" stroke="#17191D" stroke-width="2" stroke-linejoin="round"/>
+<text x="586" y="392" font-size="28" fill="#17191D" text-anchor="middle" font-weight="700">Session</text>
+<text x="719" y="377" font-size="28" fill="#17191D" text-anchor="middle" font-weight="700">Service</text>
+<text x="842" y="377" font-size="28" fill="#17191D" text-anchor="middle" font-weight="700">Queue</text>
+<text x="719" y="406" font-size="27" fill="#17191D" text-anchor="middle" font-weight="700">time</text>
+<text x="842" y="406" font-size="27" fill="#17191D" text-anchor="middle" font-weight="700">wait</text>
+<path d="M532 419 L890 419" fill="none" stroke="#17191D" stroke-width="1.7" stroke-linejoin="round"/>
+<rect x="521" y="485" width="380" height="60" rx="0" fill="#DDF3EF" stroke="none" stroke-width="2"/>
+<text x="586" y="466" font-size="33" fill="#315F91" text-anchor="middle" font-weight="700">A</text>
+<text x="719" y="466" font-size="31" fill="#1D2735" text-anchor="middle" font-weight="400">8 s</text>
+<text x="842" y="466" font-size="31" fill="#1D2735" text-anchor="middle" font-weight="400">1 s</text>
+<text x="586" y="526" font-size="33" fill="#007762" text-anchor="middle" font-weight="700">B</text>
+<text x="719" y="526" font-size="31" fill="#007762" text-anchor="middle" font-weight="700">3 s</text>
+<text x="842" y="526" font-size="31" fill="#007762" text-anchor="middle" font-weight="700">8 s</text>
+<text x="586" y="586" font-size="33" fill="#915612" text-anchor="middle" font-weight="700">C</text>
+<text x="719" y="586" font-size="31" fill="#1D2735" text-anchor="middle" font-weight="400">2 s</text>
+<text x="842" y="586" font-size="31" fill="#1D2735" text-anchor="middle" font-weight="400">1 s</text>
+</g>
+<g id="prioritization">
+<rect x="947" y="266" width="391" height="340" rx="0" fill="#FFFFFF" stroke="#17191D" stroke-width="2.6"/>
+<rect x="948" y="267" width="389" height="70" rx="0" fill="#562C70" stroke="none" stroke-width="2"/>
+<text x="1142" y="313" font-size="33" fill="#FFFFFF" text-anchor="middle" font-weight="700">Pull-based scheduler</text>
+<text x="1142" y="380" font-size="31" fill="#1D2735" text-anchor="middle" font-weight="700">Session-priority queue</text>
+<path d="M967 406 L1318 406" fill="none" stroke="#17191D" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M967 485 L1318 485" fill="none" stroke="#17191D" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="978.5" y="420" width="93" height="50" rx="0" fill="#E4EEF7" stroke="#315F91" stroke-width="2.3"/>
+<text x="1025" y="455" font-size="28" fill="#315F91" text-anchor="middle" font-weight="700">A3</text>
+<rect x="1090.5" y="420" width="93" height="50" rx="0" fill="#FBEDD8" stroke="#915612" stroke-width="2.3"/>
+<text x="1137" y="455" font-size="28" fill="#915612" text-anchor="middle" font-weight="700">C4</text>
+<rect x="1202.5" y="420" width="93" height="50" rx="0" fill="#007762" stroke="#007762" stroke-width="2.3"/>
+<text x="1249" y="455" font-size="28" fill="#FFFFFF" text-anchor="middle" font-weight="700">B2</text>
+<path d="M903 445 L944 445" fill="none" stroke="#17191D" stroke-width="3.3" stroke-linejoin="round"/>
+<path d="M0 0 L-14 -6.72 L-14 6.72 Z" fill="#17191D" transform="translate(944 445) rotate(0)"/>
+<path d="M980 499 V514 H1183 V499" fill="none" stroke="#536374" stroke-width="2" stroke-linejoin="round"/>
+<text x="1081" y="554" font-size="28" fill="#536374" text-anchor="middle" font-weight="700">Stay queued</text>
+<path d="M1249 471 V557 H1381" fill="none" stroke="#007762" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M0 0 L-16 -7.68 L-16 7.68 Z" fill="#007762" transform="translate(1381 557) rotate(0)"/>
+</g>
+<g id="router">
+<rect x="1384" y="266" width="192" height="340" rx="0" fill="#FFFFFF" stroke="#17191D" stroke-width="2.4"/>
+<rect x="1385" y="267" width="190" height="70" rx="0" fill="#EEF3F9" stroke="none" stroke-width="2"/>
+<text x="1480" y="313" font-size="33" fill="#17191D" text-anchor="middle" font-weight="700">Router</text>
+<path d="M1385 338 L1575 338" fill="none" stroke="#17191D" stroke-width="2" stroke-linejoin="round"/>
+<text x="1480" y="404" font-size="29" fill="#1D2735" text-anchor="middle" font-weight="400">Load-aware</text>
+<text x="1480" y="443" font-size="29" fill="#1D2735" text-anchor="middle" font-weight="400">routing</text>
+<rect x="1410" y="515" width="140" height="75" rx="0" fill="#E0F4ED" stroke="#007762" stroke-width="2.4"/>
+<text x="1480" y="563" font-size="33" fill="#007762" text-anchor="middle" font-weight="700">Pod 2</text>
+</g>
+<g id="inference-pods">
+<rect x="1677" y="185" width="338" height="320" rx="0" fill="#FFFFFF" stroke="#17191D" stroke-width="2.7"/>
+<g transform="translate(1719 227)">
+<path d="M0 -21 L19 -11 V11 L0 22 L-19 11 V-11Z" fill="white" stroke="#17191D" stroke-linejoin="round" stroke-width="2.6"/>
+<path d="M0 0 L-18 -10 V10 L0 20Z" fill="#17191D" opacity=".13"/>
+<path d="M0 0 L18 -10 V10 L0 20Z" fill="#17191D" opacity=".29"/>
+<path d="M-19 -11 L0 0 L19 -11 M0 0 V21" fill="none" stroke="#17191D" stroke-width="2.3" stroke-linejoin="round"/>
+</g>
+<text x="1754" y="239" font-size="31" fill="#17191D" text-anchor="start" font-weight="700">Inference Pod 1</text>
+<rect x="1693" y="266" width="306" height="149" rx="0" fill="#F5F6F8" stroke="#17191D" stroke-width="2"/>
+<text x="1846" y="311" font-size="26" fill="#1D2735" text-anchor="middle" font-weight="700">vLLM · Already full</text>
+<rect x="1714" y="336" width="58" height="52" rx="0" fill="#A8B8CC" stroke="#6C7A8D" stroke-width="1.6"/>
+<rect x="1782" y="336" width="58" height="52" rx="0" fill="#A8B8CC" stroke="#6C7A8D" stroke-width="1.6"/>
+<rect x="1850" y="336" width="58" height="52" rx="0" fill="#A8B8CC" stroke="#6C7A8D" stroke-width="1.6"/>
+<rect x="1918" y="336" width="58" height="52" rx="0" fill="#A8B8CC" stroke="#6C7A8D" stroke-width="1.6"/>
+<rect x="1693" y="431" width="306" height="57" rx="0" fill="#F5F6F8" stroke="#8D949D" stroke-width="1.7"/>
+<text x="1846" y="470" font-size="28" fill="#536374" text-anchor="middle" font-weight="400">Runtime sidecar</text>
+<rect x="1677" y="598" width="338" height="320" rx="0" fill="#FFFFFF" stroke="#17191D" stroke-width="2.7"/>
+<g transform="translate(1719 640)">
+<path d="M0 -21 L19 -11 V11 L0 22 L-19 11 V-11Z" fill="white" stroke="#17191D" stroke-linejoin="round" stroke-width="2.6"/>
+<path d="M0 0 L-18 -10 V10 L0 20Z" fill="#17191D" opacity=".13"/>
+<path d="M0 0 L18 -10 V10 L0 20Z" fill="#17191D" opacity=".29"/>
+<path d="M-19 -11 L0 0 L19 -11 M0 0 V21" fill="none" stroke="#17191D" stroke-width="2.3" stroke-linejoin="round"/>
+</g>
+<text x="1754" y="652" font-size="31" fill="#17191D" text-anchor="start" font-weight="700">Inference Pod 2</text>
+<rect x="1693" y="679" width="306" height="149" rx="0" fill="#F0FAF7" stroke="#17191D" stroke-width="2"/>
+<text x="1846" y="724" font-size="26" fill="#007762" text-anchor="middle" font-weight="700">vLLM · Last slot filled</text>
+<rect x="1714" y="749" width="58" height="52" rx="0" fill="#A8B8CC" stroke="#6C7A8D" stroke-width="1.6"/>
+<rect x="1782" y="749" width="58" height="52" rx="0" fill="#A8B8CC" stroke="#6C7A8D" stroke-width="1.6"/>
+<rect x="1850" y="749" width="58" height="52" rx="0" fill="#A8B8CC" stroke="#6C7A8D" stroke-width="1.6"/>
+<rect x="1918" y="749" width="58" height="52" rx="0" fill="#007762" stroke="#007762" stroke-width="2.3"/>
+<text x="1947" y="785" font-size="28" fill="#FFFFFF" text-anchor="middle" font-weight="700">B2</text>
+<rect x="1693" y="844" width="306" height="57" rx="0" fill="#F5F6F8" stroke="#8D949D" stroke-width="1.7"/>
+<text x="1846" y="883" font-size="28" fill="#536374" text-anchor="middle" font-weight="400">Runtime sidecar</text>
+</g>
+<g id="envoy">
+<rect x="519" y="797" width="1056" height="126" rx="0" fill="#EFF4F9" stroke="#17191D" stroke-width="2.7"/>
+<text x="1047" y="875" font-size="41" fill="#17191D" text-anchor="middle" font-weight="700">Envoy Proxy</text>
+<path d="M711 797 L711 609" fill="none" stroke="#17191D" stroke-width="3.4" stroke-linejoin="round"/>
+<path d="M0 0 L-15 -7.199999999999999 L-15 7.199999999999999 Z" fill="#17191D" transform="translate(711 609) rotate(-90)"/>
+<text x="731" y="730" font-size="30" fill="#1D2735" text-anchor="start" font-weight="700">Enqueue requests</text>
+<path d="M1480 607 L1480 794" fill="none" stroke="#007762" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M0 0 L-15 -7.199999999999999 L-15 7.199999999999999 Z" fill="#007762" transform="translate(1480 794) rotate(90)"/>
+<text x="1456" y="730" font-size="30" fill="#007762" text-anchor="end" font-weight="700">Route B2 to Pod 2</text>
+<path d="M1638 775 V362 H1691" fill="none" stroke="#98A6B5" stroke-width="3" stroke-linejoin="round"/>
+<path d="M0 0 L-15 -7.199999999999999 L-15 7.199999999999999 Z" fill="#98A6B5" transform="translate(1691 362) rotate(0)"/>
+<path d="M1575 860 H1638 V775 H1691" fill="none" stroke="#007762" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M0 0 L-16 -7.68 L-16 7.68 Z" fill="#007762" transform="translate(1691 775) rotate(0)"/>
+<circle cx="1638" cy="775" r="5" fill="#007762"/>
+<rect x="1437.5" y="833.5" width="85" height="53" rx="0" fill="#007762" stroke="#007762" stroke-width="2.3"/>
+<text x="1480" y="870" font-size="28" fill="#FFFFFF" text-anchor="middle" font-weight="700">B2</text>
+</g>
+<g id="load-feedback">
+<path d="M1999 362 H2045 V775 H1999 M2045 362 V92 H1159 V162" fill="none" stroke="#536374" stroke-width="3" stroke-linejoin="round" stroke-dasharray="10 7"/>
+<path d="M0 0 L-16 -7.68 L-16 7.68 Z" fill="#536374" transform="translate(1159 162) rotate(90)"/>
+<rect x="998" y="165" width="322" height="70" rx="0" fill="#F7F2FA" stroke="#562C70" stroke-width="2.4"/>
+<text x="1159" y="211" font-size="32" fill="#562C70" text-anchor="middle" font-weight="700">Dispatch budget: 1</text>
+<path d="M1320 200 H1359 V526 H1261" fill="none" stroke="#562C70" stroke-width="3" stroke-linejoin="round" stroke-dasharray="9 7"/>
+<path d="M0 0 L-13 -6.24 L-13 6.24 Z" fill="#562C70" transform="translate(1261 526) rotate(180)"/>
+<circle cx="1249" cy="526" r="9" fill="#007762"/>
+<rect x="1433" y="68" width="312" height="49" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1589" y="103" font-size="31" fill="#536374" text-anchor="middle" font-weight="700">Pod load metrics</text>
+</g>
+</g>
+</svg>

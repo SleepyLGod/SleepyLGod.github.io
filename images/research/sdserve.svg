@@ -1,49 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="724" height="330" viewBox="0 0 724 330" role="img" aria-labelledby="title desc">
-  <title id="title">SDServe: sequential and pipelined execution</title>
-  <desc id="desc">Time runs left to right. In sequential execution, request 2 waits for request 1 before prefilling its prompt. In pipelined execution, it can prefill its prefix and each available chunk early. It starts decoding only after receiving the last chunk and prefilling the suffix. Bar lengths are illustrative.</desc>
-  <rect width="724" height="330" fill="white"/>
-  <g font-family="Palatino, Georgia, serif" fill="#20252b">
-    <g font-size="25" font-weight="bold" fill="#522d6d">
-      <text x="18" y="34">Sequential</text>
-      <text x="18" y="199">Pipelined</text>
-    </g>
-    <g font-size="18" font-weight="bold">
-      <text x="18" y="78">Agent Request 1</text>
-      <text x="18" y="124">Agent Request 2</text>
-      <text x="18" y="243">Agent Request 1</text>
-      <text x="18" y="289">Agent Request 2</text>
-    </g>
-    <g fill="#315f9c">
-      <rect x="158" y="54" width="266" height="36"/>
-      <rect x="158" y="219" width="88" height="36"/>
-      <rect x="247" y="219" width="88" height="36"/>
-      <rect x="336" y="219" width="88" height="36"/>
-    </g>
-    <g fill="#286759">
-      <rect x="451" y="100" width="186" height="36"/>
-      <rect x="162" y="265" width="60" height="36"/>
-      <rect x="247" y="265" width="41" height="36"/>
-      <rect x="336" y="265" width="41" height="36"/>
-      <rect x="425" y="265" width="41" height="36"/>
-      <rect x="471" y="265" width="59" height="36"/>
-    </g>
-    <g fill="#3b424b">
-      <rect x="638" y="100" width="68" height="36"/>
-      <rect x="531" y="265" width="79" height="36"/>
-    </g>
-    <g fill="white" text-anchor="middle" font-size="17">
-      <text x="291" y="78">Decode</text>
-      <text x="544" y="124" font-size="15">Prefill: prefix, chunks, suffix</text>
-      <text x="672" y="124">Decode</text>
-      <text x="202" y="243">Decode 1</text>
-      <text x="291" y="243">Decode 2</text>
-      <text x="380" y="243">Decode 3</text>
-      <text x="192" y="289">Prefix</text>
-      <text x="267.5" y="289">1</text>
-      <text x="356.5" y="289">2</text>
-      <text x="445.5" y="289">3</text>
-      <text x="500.5" y="289">Suffix</text>
-      <text x="570.5" y="289">Decode</text>
-    </g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="650" viewBox="0 0 1280 650" role="img" aria-labelledby="title desc">
+<title id="title">SDServe: sequential vs. pipelined execution</title><desc id="desc">Two dependent requests shown on the same schematic time axis. Each downstream chunk is prefilled only after the upstream request produces it. Request 2 starts decoding once the full prompt is available and prefilled.</desc>
+<g font-family="Palatino, Palatino Linotype, Book Antiqua, Georgia, serif" fill="#1D2735">
+<rect x="0" y="0" width="1280" height="650" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<g id="headings">
+<text x="22" y="47" font-size="34" fill="#562C70" text-anchor="start" font-weight="700">(a)  Sequential execution</text>
+<text x="22" y="323" font-size="34" fill="#562C70" text-anchor="start" font-weight="700">(b)  Pipelined execution</text>
+<rect x="867" y="21" width="35" height="28" rx="3" fill="#315D8C" stroke="none" stroke-width="0"/>
+<text x="915" y="45" font-size="28" fill="#1D2735" text-anchor="start" font-weight="700">Decode</text>
+<rect x="1064" y="21" width="35" height="28" rx="3" fill="#097366" stroke="none" stroke-width="0"/>
+<text x="1112" y="45" font-size="28" fill="#1D2735" text-anchor="start" font-weight="700">Prefill</text>
+<path d="M22 263 L1255 263" fill="none" stroke="#CCD4DD" stroke-width="1.7" stroke-linejoin="round"/>
+</g>
+<g id="guides">
+<path d="M602 70 L602 433" fill="none" stroke="#A8B3BF" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M690 168 L690 455" fill="none" stroke="#A8B3BF" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M1256 233 L1256 596" fill="none" stroke="#562C70" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M926 512 L926 596" fill="none" stroke="#562C70" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 6"/>
+</g>
+<g id="request-pair-0">
+<text x="91" y="117" font-size="26" fill="#1D2735" text-anchor="end" font-weight="700">Req. 1</text>
+<text x="91" y="215" font-size="26" fill="#1D2735" text-anchor="end" font-weight="700">Req. 2</text>
+<rect x="105.4" y="76" width="163.2" height="60" rx="4" fill="#315D8C" stroke="#315D8C" stroke-width="1.5"/>
+<text x="187" y="115" font-size="28" fill="#FFFFFF" text-anchor="middle" font-weight="700">Decode 1</text>
+<rect x="271.4" y="76" width="163.2" height="60" rx="4" fill="#315D8C" stroke="#315D8C" stroke-width="1.5"/>
+<text x="353" y="115" font-size="28" fill="#FFFFFF" text-anchor="middle" font-weight="700">Decode 2</text>
+<rect x="437.4" y="76" width="163.2" height="60" rx="4" fill="#315D8C" stroke="#315D8C" stroke-width="1.5"/>
+<text x="519" y="115" font-size="28" fill="#FFFFFF" text-anchor="middle" font-weight="700">Decode 3</text>
+<rect x="691.4" y="174" width="433.2" height="60" rx="4" fill="#097366" stroke="#097366" stroke-width="1.5"/>
+<text x="908" y="213" font-size="28" fill="#FFFFFF" text-anchor="middle" font-weight="700">Prefill: full prompt</text>
+<rect x="1127.4" y="174" width="127.2" height="60" rx="4" fill="#315D8C" stroke="#315D8C" stroke-width="1.5"/>
+<text x="1191" y="213" font-size="28" fill="#FFFFFF" text-anchor="middle" font-weight="700">Decode</text>
+</g>
+<g id="request-pair-1">
+<text x="91" y="393" font-size="26" fill="#1D2735" text-anchor="end" font-weight="700">Req. 1</text>
+<text x="91" y="491" font-size="26" fill="#1D2735" text-anchor="end" font-weight="700">Req. 2</text>
+<rect x="105.4" y="352" width="163.2" height="60" rx="4" fill="#315D8C" stroke="#315D8C" stroke-width="1.5"/>
+<text x="187" y="391" font-size="28" fill="#FFFFFF" text-anchor="middle" font-weight="700">Decode 1</text>
+<rect x="271.4" y="352" width="163.2" height="60" rx="4" fill="#315D8C" stroke="#315D8C" stroke-width="1.5"/>
+<text x="353" y="391" font-size="28" fill="#FFFFFF" text-anchor="middle" font-weight="700">Decode 2</text>
+<rect x="437.4" y="352" width="163.2" height="60" rx="4" fill="#315D8C" stroke="#315D8C" stroke-width="1.5"/>
+<text x="519" y="391" font-size="28" fill="#FFFFFF" text-anchor="middle" font-weight="700">Decode 3</text>
+<rect x="105.4" y="450" width="111.2" height="60" rx="4" fill="#E0F1EC" stroke="#5AA194" stroke-width="1.5"/>
+<text x="161" y="489" font-size="27" fill="#075E54" text-anchor="middle" font-weight="700">Prefix</text>
+<path d="M270 412 v17 h43 v16" fill="none" stroke="#536374" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0 L-11 -5.279999999999999 L-11 5.279999999999999 Z" fill="#536374" transform="translate(313 448) rotate(90)"/>
+<rect x="278.4" y="450" width="69.2" height="60" rx="4" fill="#097366" stroke="#097366" stroke-width="1.5"/>
+<text x="313" y="489" font-size="29" fill="#FFFFFF" text-anchor="middle" font-weight="700">1</text>
+<path d="M436 412 v17 h43 v16" fill="none" stroke="#536374" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0 L-11 -5.279999999999999 L-11 5.279999999999999 Z" fill="#536374" transform="translate(479 448) rotate(90)"/>
+<rect x="444.4" y="450" width="69.2" height="60" rx="4" fill="#097366" stroke="#097366" stroke-width="1.5"/>
+<text x="479" y="489" font-size="29" fill="#FFFFFF" text-anchor="middle" font-weight="700">2</text>
+<path d="M602 412 v17 h43 v16" fill="none" stroke="#536374" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0 L-11 -5.279999999999999 L-11 5.279999999999999 Z" fill="#536374" transform="translate(645 448) rotate(90)"/>
+<rect x="610.4" y="450" width="69.2" height="60" rx="4" fill="#097366" stroke="#097366" stroke-width="1.5"/>
+<text x="645" y="489" font-size="29" fill="#FFFFFF" text-anchor="middle" font-weight="700">3</text>
+<rect x="691.4" y="450" width="103.2" height="60" rx="4" fill="#E0F1EC" stroke="#5AA194" stroke-width="1.5"/>
+<text x="743" y="489" font-size="26" fill="#075E54" text-anchor="middle" font-weight="700">Suffix</text>
+<rect x="797.4" y="450" width="127.2" height="60" rx="4" fill="#315D8C" stroke="#315D8C" stroke-width="1.5"/>
+<text x="861" y="489" font-size="28" fill="#FFFFFF" text-anchor="middle" font-weight="700">Decode</text>
+</g>
+<g id="time-and-latency">
+<text x="1091" y="554" font-size="27" fill="#562C70" text-anchor="middle" font-weight="700">Potential time saved</text>
+<path d="M928 573 L1254 573" fill="none" stroke="#562C70" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 0 L-14 -6.72 L-14 6.72 Z" fill="#562C70" transform="translate(1254 573) rotate(0)"/>
+<path d="M0 0 L-14 -6.72 L-14 6.72 Z" fill="#562C70" transform="translate(928 573) rotate(180)"/>
+<path d="M103 615 L1258 615" fill="none" stroke="#536374" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M0 0 L-14 -6.72 L-14 6.72 Z" fill="#536374" transform="translate(1258 615) rotate(0)"/>
+<text x="89" y="625" font-size="26" fill="#536374" text-anchor="end" font-weight="700">Time</text>
+</g>
+</g>
 </svg>

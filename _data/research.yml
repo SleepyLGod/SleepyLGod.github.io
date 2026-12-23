@@ -16,26 +16,25 @@
       url: https://github.com/SleepyLGod/agent-memory
 
 - title: "AIBrix: Session-Aware LLM Serving"
-  image: /images/research/aibrix.png
-  width: 1672
-  height: 941
-  alt: "Session tracking in an AIBrix gateway pod and experimental capacity-aware dispatch to vLLM inference pods in Kubernetes."
-  status: "Upstream contribution / Experimental scheduling"
+  image: /images/research/aibrix.svg
+  width: 2100
+  height: 1010
+  alt: "With capacity for one request, the AIBrix gateway dispatches B2 to Pod 2 while A3 and C4 stay queued."
+  status: "Session tracking merged upstream / Scheduling prototype"
   description: >-
     Developed session tracking and prototyped pull-based scheduling for agentic
-    workloads in the AIBrix gateway. Session tracking was merged upstream. In the
-    internal prototype, available serving capacity determines when to dispatch,
-    session priority determines which request goes next, and the existing load
-    balancer selects the replica.
+    workloads in the AIBrix gateway. The scheduler prioritizes requests based on
+    session-level service and waiting times, decoupling request admission from
+    capacity-aware dispatch while preserving existing routing policies.
   links:
     - label: Code
       url: https://github.com/vllm-project/aibrix
 
 - title: "SDServe: Pipelining Dependent LLM Requests under Agentic Workloads"
   image: /images/research/sdserve.svg
-  width: 724
-  height: 330
-  alt: "Request 2 prefills its fixed prefix and each streamed chunk as it becomes available, but decodes only after the final chunk and suffix."
+  width: 1280
+  height: 650
+  alt: "Sequential and pipelined execution: Request 2 prefills chunks as Request 1 generates them, but waits for the full prompt before decoding."
   status: "Research prototype / On hold"
   description: >-
     SDServe pipelines dependent LLM calls in agentic workflows by overlapping
