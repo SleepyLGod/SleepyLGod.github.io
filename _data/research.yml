@@ -30,17 +30,18 @@
     - label: Code
       url: https://github.com/vllm-project/aibrix
 
-- title: "SDServe: Pipelining Dependent LLM Requests under Agentic Workloads"
+- title: "SDServe: Streaming Prefill for Dependent LLM Calls in Agentic Workflows"
   image: /images/research/sdserve.svg
   width: 1280
   height: 650
   alt: "Sequential and pipelined execution: Request 2 prefills chunks as Request 1 generates them, but waits for the full prompt before decoding."
   status: "Research prototype / On hold"
   description: >-
-    SDServe pipelines dependent LLM calls in agentic workflows by overlapping
-    upstream decoding with downstream prefill. An AutoGen adapter streams
-    intermediate output to a modified vLLM engine, which prefills incoming
-    chunks but defers decoding until the downstream prompt is complete.
+    SDServe extends AutoGen's workflow orchestrator to stream intermediate
+    outputs between dependent LLM calls. A modified vLLM engine prefills
+    each chunk as it arrives and retains KV-cache state across chunks.
+    This lets downstream prefill overlap with upstream decoding while
+    downstream decoding waits for the full prompt.
   links:
     - label: Code
       url: https://github.com/cuhk-systems/vllm-sd
